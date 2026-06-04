@@ -8,7 +8,7 @@ export default function ThankYouSection() {
   return (
     <section
       id="thankyou-section"
-      className="snap-section paper-texture"
+      className="snap-section paper-texture "
       style={{
         background: `linear-gradient(180deg, var(--ivory) 0%, var(--blush-light) 40%, var(--champagne-light) 70%, var(--ivory) 100%)`,
       }}
@@ -23,17 +23,14 @@ export default function ThankYouSection() {
       />
 
       {/* Content */}
-      <div ref={contentRef} className="relative z-10 text-center px-8 max-w-sm mx-auto">
+      <div ref={contentRef} className="relative z-10 text-center px-8  max-w-sm mx-auto">
         {/* Top ornament */}
         <div className="ornament mb-6" data-stagger>✦</div>
 
-        {/* Bismillah */}
-        <p className="font-cormorant text-sm text-warm-gray italic tracking-wide mb-4" data-stagger>
-          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-        </p>
+
 
         {/* Thank you heading */}
-        <h2 className="font-great-vibes text-5xl text-shimmer mb-4" data-stagger>
+        <h2 className="font-great-vibes text-5xl text-shimmer mb-6" data-stagger>
           Thank You
         </h2>
 
@@ -41,13 +38,13 @@ export default function ThankYouSection() {
         <div className="gold-line-wide mb-5" data-stagger />
 
         {/* Main message */}
-        <p className="font-cormorant text-lg font-light text-charcoal leading-relaxed mb-3" data-stagger>
+        <p className="font-cormorant text-lg font-light text-charcoal leading-relaxed mb-6 mt-8" data-stagger>
           Your presence on our special day
           <br />
           means the world to us.
         </p>
 
-        <p className="font-cormorant text-base font-light text-charcoal-light leading-relaxed italic mb-3" data-stagger>
+        <p className="font-cormorant text-base font-light text-charcoal-light leading-relaxed italic mb-16" data-stagger>
           We are truly blessed to have
           <br />
           family and friends who fill our lives
@@ -59,7 +56,7 @@ export default function ThankYouSection() {
         <div className="diamond-ornament my-5" data-stagger />
 
         {/* Dua / prayer */}
-        <p className="font-cormorant text-sm text-warm-gray leading-relaxed mb-4" data-stagger>
+        <p className="font-cormorant text-sm text-warm-gray leading-relaxed mb-4 mt-3" data-stagger>
           We humbly request your prayers
           <br />
           for a blessed and beautiful
@@ -70,7 +67,7 @@ export default function ThankYouSection() {
         <div className="gold-line mb-5" data-stagger />
 
         {/* Names */}
-        <p className="font-pinyon text-3xl text-gold mb-1" data-stagger>
+        <p className="font-pinyon text-3xl text-gold mb-1 mt-4" data-stagger>
           Waleed &amp; Hamna
         </p>
 
@@ -84,7 +81,7 @@ export default function ThankYouSection() {
 
         {/* Footer */}
         <p className="font-josefin text-[7px] tracking-[2px] uppercase text-warm-gray/40" data-stagger>
-          November 2025 • Karachi, Pakistan
+          November 2026 • Karachi, Pakistan
         </p>
       </div>
     </section>

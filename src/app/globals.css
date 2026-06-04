@@ -59,12 +59,6 @@
   --font-josefin: "Josefin Sans", sans-serif;
 }
 
-/* ===== Base Styles ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 html {
   scroll-behavior: auto; /* we handle smooth via snap */
@@ -333,3 +327,34 @@ html.no-scroll body {
   background: var(--gold);
   transform: translate(-50%, -50%) rotate(0deg);
 }
+
+/* ===== Countdown Section ===== */
+.countdown-unit-box {
+  width: 60px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  box-shadow:
+    0 4px 20px rgba(201, 168, 76, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 4px 20px rgba(201, 168, 76, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 4px 30px rgba(201, 168, 76, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+

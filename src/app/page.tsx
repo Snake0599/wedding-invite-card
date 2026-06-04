@@ -5,6 +5,7 @@ import InvitationCover from "@/components/InvitationCover";
 import HeroSection from "@/components/HeroSection";
 import EventsSection from "@/components/EventsSection";
 import ThankYouSection from "@/components/ThankYouSection";
+import CountdownSection from "@/components/CountdownSection";
 import MusicButton from "@/components/MusicButton";
 
 export default function Home() {
@@ -37,6 +38,9 @@ export default function Home() {
 
         {/* Page 5: Thank You */}
         <ThankYouSection />
+
+        {/* Page 6: Countdown */}
+        <CountdownSection />
       </div>
 
       {/* Music toggle */}

@@ -133,6 +133,8 @@ export function useScrollReveal(options?: {
   stagger?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
   useEffect(() => {
     const el = ref.current;
@@ -144,7 +146,7 @@ export function useScrollReveal(options?: {
       y = 40,
       duration = 0.8,
       stagger = 0.15,
-    } = options || {};
+    } = optionsRef.current || {};
 
     // Set initial state
     gsap.set(el, { opacity: 0, y });
@@ -197,7 +199,7 @@ export function useScrollReveal(options?: {
     observer.observe(el);
 
     return () => observer.disconnect();
-  }, [options]);
+  }, []);
 
   return ref;
 }
@@ -216,9 +218,39 @@ export function useBackgroundMusic(src?: string) {
     audio.volume = 0.3;
     audioRef.current = audio;
 
+    const playAudio = () => {
+      if (!audioRef.current) return;
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          removeListeners();
+        })
+        .catch((err) => {
+          console.log("Autoplay blocked, waiting for interaction:", err);
+        });
+    };
+
+    const removeListeners = () => {
+      window.removeEventListener("click", playAudio);
+      window.removeEventListener("touchstart", playAudio);
+      window.removeEventListener("scroll", playAudio);
+      window.removeEventListener("mousedown", playAudio);
+    };
+
+    // Try playing immediately
+    playAudio();
+
+    // Fallback: play on first user interaction
+    window.addEventListener("click", playAudio);
+    window.addEventListener("touchstart", playAudio);
+    window.addEventListener("scroll", playAudio);
+    window.addEventListener("mousedown", playAudio);
+
     return () => {
       audio.pause();
       audio.src = "";
+      removeListeners();
     };
   }, [src]);
 
@@ -229,10 +261,14 @@ export function useBackgroundMusic(src?: string) {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().catch(() => {
-        // Autoplay policy may prevent this
-      });
-      setIsPlaying(true);
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch((err) => {
+          console.error("Play failed:", err);
+        });
     }
   }, [isPlaying]);
 

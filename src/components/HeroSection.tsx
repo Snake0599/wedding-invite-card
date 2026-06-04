@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="snap-section paper-texture"
+      className="snap-section paper-texture pt-16"
       style={{
         background: `linear-gradient(180deg, var(--ivory) 0%, var(--champagne-light) 50%, var(--ivory) 100%)`,
       }}
@@ -22,17 +22,21 @@ export default function HeroSection() {
           alt="Floral frame"
           fill
           className="object-contain"
-          style={{ opacity: 0.6 }}
+          style={{ opacity: 1 }}
           sizes="100vw"
           priority
         />
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 text-center px-6 max-w-[340px] mx-auto">
-        {/* Together with families */}
+      <div className="relative z-10 text-center px-4  max-w-[340px] mx-auto">
+        {/* Bismillah */}
         <div ref={subtitleRef}>
-          <p className="font-josefin text-[9px] font-light tracking-[4px] uppercase text-warm-gray mb-4">
+          <p className="text-xl text-gold mb-3 font-medium tracking-wider drop-shadow-sm" style={{ fontFamily: 'var(--font-cormorant), system-ui' }}>
+            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+          </p>
+          {/* Together with families */}
+          <p className="font-josefin text-[9px]  font-light tracking-[4px] uppercase text-warm-gray mt-16 mb-4">
             Together with their families
           </p>
         </div>
@@ -47,7 +51,7 @@ export default function HeroSection() {
             Waleed Shahid
           </h1>
 
-          <div className="my-1 flex items-center justify-center gap-3" data-stagger>
+          <div className="my-2 flex items-center justify-center gap-3" data-stagger>
             <div className="gold-line w-8" />
             <span
               className="font-pinyon text-2xl text-gold"
@@ -59,7 +63,7 @@ export default function HeroSection() {
           </div>
 
           <h1
-            className="font-great-vibes text-[2.6rem] leading-tight mb-4 text-shimmer"
+            className="font-great-vibes text-[2.6rem] leading-tight mb-5 text-shimmer"
             style={{ textShadow: "0 2px 8px rgba(201,168,76,0.15)" }}
             data-stagger
           >
@@ -68,17 +72,17 @@ export default function HeroSection() {
         </div>
 
         {/* Decorative diamond */}
-        <div className="diamond-ornament mb-3" />
+        <div className="diamond-ornament mb-4" />
 
         {/* Invitation text */}
-        <p className="font-cormorant text-sm font-light text-charcoal-light leading-relaxed tracking-wide italic mb-2">
+        <p className="font-cormorant mt-3 text-sm font-light text-charcoal-light leading-relaxed tracking-wide italic mb-4">
           invite you to celebrate
           <br />
           their wedding festivities
         </p>
 
-        <p className="font-josefin text-[8px] font-light tracking-[3px] uppercase text-warm-gray mt-2">
-          November 2025 • Karachi
+        <p className="font-josefin text-[8px] font-light tracking-[3px] uppercase text-warm-gray mt-3">
+          November 2026 • Karachi
         </p>
 
         {/* Scroll hint */}
