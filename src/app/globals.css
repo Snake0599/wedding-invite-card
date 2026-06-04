@@ -2,6 +2,7 @@
 
 /* ===== Wedding Color Palette ===== */
 :root {
+  color-scheme: only light !important;
   --ivory: #faf8f5;
   --ivory-dark: #f0ebe4;
   --champagne: #f5e6d3;
@@ -61,11 +62,13 @@
 
 
 html {
+  color-scheme: only light !important;
   scroll-behavior: auto; /* we handle smooth via snap */
   overflow-x: hidden;
 }
 
 body {
+  color-scheme: only light !important;
   background: var(--ivory);
   color: var(--charcoal);
   font-family: var(--font-cormorant);
@@ -355,6 +358,21 @@ html.no-scroll body {
     box-shadow:
       0 4px 30px rgba(201, 168, 76, 0.15),
       inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ===== Force Light Theme Override for Device Dark Mode ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--ivory) !important;
+    --foreground: var(--charcoal) !important;
+    color-scheme: only light !important;
+  }
+  html, body {
+    color-scheme: only light !important;
+    background-color: var(--ivory) !important;
+    background: var(--ivory) !important;
+    color: var(--charcoal) !important;
   }
 }
 

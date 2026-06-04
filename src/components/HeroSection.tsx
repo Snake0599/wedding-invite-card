@@ -32,11 +32,14 @@ export default function HeroSection() {
       <div className="relative z-10 text-center px-4  max-w-[340px] mx-auto">
         {/* Bismillah */}
         <div ref={subtitleRef}>
-          <p className="text-xl text-gold mb-3 font-medium tracking-wider drop-shadow-sm" style={{ fontFamily: 'var(--font-cormorant), system-ui' }}>
+          <p className="text-xl text-gold mb-3 font-medium tracking-wider drop-shadow-sm mt-10" style={{ fontFamily: 'var(--font-cormorant), system-ui' }}>
             بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </p>
+          <p className="font-cormorant text-[10px] font-light text-warm-gray/60 tracking-[1.5px]   uppercase italic mt-8">
+            (LATE) Haji Allah wala Chaudry
+          </p>
           {/* Together with families */}
-          <p className="font-josefin text-[9px]  font-light tracking-[4px] uppercase text-warm-gray mt-16 mb-4">
+          <p className="font-josefin text-[9px]  font-light tracking-[4px] uppercase text-warm-gray mt-4 mb-4">
             Together with their families
           </p>
         </div>
@@ -44,12 +47,15 @@ export default function HeroSection() {
         {/* Names */}
         <div ref={titleRef}>
           <h1
-            className="font-great-vibes text-[2.6rem] leading-tight mb-1 text-shimmer"
+            className="font-great-vibes text-[2.6rem] leading-tight mb-0.5 text-shimmer"
             style={{ textShadow: "0 2px 8px rgba(201,168,76,0.15)" }}
             data-stagger
           >
-            Waleed Shahid
+            Waleed
           </h1>
+          <p className="font-cormorant text-[11px] font-light text-warm-gray/60 tracking-wider mb-2 italic" data-stagger>
+            ( s/o Mr & Mrs Muhammad Shahid )
+          </p>
 
           <div className="my-2 flex items-center justify-center gap-3" data-stagger>
             <div className="gold-line w-8" />
@@ -63,12 +69,15 @@ export default function HeroSection() {
           </div>
 
           <h1
-            className="font-great-vibes text-[2.6rem] leading-tight mb-5 text-shimmer"
+            className="font-great-vibes text-[2.6rem] leading-tight mb-0.5 text-shimmer"
             style={{ textShadow: "0 2px 8px rgba(201,168,76,0.15)" }}
             data-stagger
           >
-            Hamna Kamran
+            Hamna
           </h1>
+          <p className="font-cormorant text-[11px] font-light text-warm-gray/60 tracking-wider mb-5 italic" data-stagger>
+            ( d/o Mr & Mrs Muhammad Kamran )
+          </p>
         </div>
 
         {/* Decorative diamond */}

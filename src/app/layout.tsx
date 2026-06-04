@@ -65,6 +65,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   themeColor: "#faf8f5",
+  colorScheme: "only light" as any,
 };
 
 export const metadata: Metadata = {
