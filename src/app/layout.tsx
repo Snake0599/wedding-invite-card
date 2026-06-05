@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://all.weddinginvite.dotpunksolutions.com"),
   title: "Waleed & Hamna — Wedding Invitation",
   description:
-    "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
+    "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran.",
   keywords: [
     "wedding",
     "invitation",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Waleed & Hamna — Wedding Invitation",
     description:
-      "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
+      "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran.",
     url: "https://all.weddinginvite.dotpunksolutions.com",
     siteName: "Waleed & Hamna Wedding",
     images: [
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Waleed & Hamna — Wedding Invitation",
     description:
-      "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
+      "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran.",
     images: [
       {
         url: "/assets/thumbnail.jpg",
