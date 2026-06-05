@@ -69,7 +69,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://weddinginvite.dotpunksolutions.com"),
+  metadataBase: new URL("https://all.weddinginvite.dotpunksolutions.com"),
   title: "Waleed & Hamna — Wedding Invitation",
   description:
     "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
@@ -86,11 +86,11 @@ export const metadata: Metadata = {
     title: "Waleed & Hamna — Wedding Invitation",
     description:
       "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
-    url: "https://weddinginvite.dotpunksolutions.com",
+    url: "https://all.weddinginvite.dotpunksolutions.com",
     siteName: "Waleed & Hamna Wedding",
     images: [
       {
-        url: "/assets/thumbnail.png",
+        url: "/assets/thumbnail.jpg",
         width: 1200,
         height: 630,
         alt: "Waleed & Hamna Wedding Invitation Preview",
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
       "You are cordially invited to celebrate the wedding festivities of Waleed Shahid and Hamna Kamran. Join us for Mehndi, Barat, and Valima ceremonies.",
     images: [
       {
-        url: "/assets/thumbnail.png",
+        url: "/assets/thumbnail.jpg",
         alt: "Waleed & Hamna Wedding Invitation Preview",
       },
     ],
