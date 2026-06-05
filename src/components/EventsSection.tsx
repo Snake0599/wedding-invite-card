@@ -31,7 +31,7 @@ const events: WeddingEvent[] = [
     address: ["Yaqoob Khan Road", "Near Raja Mansion, Karachi"],
     floralImage: "/assets/watercolour-flower.png",
     bgGradient: "linear-gradient(180deg, var(--ivory) 0%, #f5f0e0 50%, var(--ivory) 100%)",
-    textOffsetTop: "mt-8", // Adjust this value to move text down (mt-12) or up (-mt-4)
+    textOffsetTop: "mt-12", // Adjust this value to move text down (mt-12) or up (-mt-4)
   },
   {
     id: "barat",
@@ -122,13 +122,16 @@ function EventPage({ event, index }: { event: WeddingEvent; index: number }) {
           {/* Details overlaid inside the floral circle */}
           {/* We apply the dynamic textOffsetTop here to push the whole text block up or down */}
           <div className={`absolute inset-0 flex flex-col items-center justify-center text-center px-12 ${event.textOffsetTop}`}>
+            <p className="text-[15px] text-gold/85 font-medium tracking-wider" style={{ fontFamily: 'var(--font-cormorant), system-ui' }}>
+              إن شاء الله
+            </p>
             <p className="font-cormorant text-lg font-semibold text-charcoal mb-1">
               {event.date}
             </p>
 
             <div className="gold-line mb-2 mt-1" />
 
-            <p className="font-josefin text-xs tracking-[2px] text-gold font-medium mb-3 mt-1">
+            <p className="font-josefin text-xs tracking-[2px] text-gold font-medium mb- mt-1">
               {event.time}
             </p>
 
@@ -155,10 +158,24 @@ function EventPage({ event, index }: { event: WeddingEvent; index: number }) {
   );
 }
 
-export default function EventsSection() {
+interface EventsSectionProps {
+  domainType?: "all" | "hamna" | "waleed";
+}
+
+export default function EventsSection({ domainType = "all" }: EventsSectionProps) {
+  const filteredEvents = events.filter((event) => {
+    if (domainType === "hamna") {
+      return event.id === "barat" || event.id === "valima";
+    }
+    if (domainType === "waleed") {
+      return event.id === "valima";
+    }
+    return true; // "all"
+  });
+
   return (
     <>
-      {events.map((event, index) => (
+      {filteredEvents.map((event, index) => (
         <EventPage key={event.id} event={event} index={index} />
       ))}
     </>

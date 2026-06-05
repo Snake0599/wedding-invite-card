@@ -4,8 +4,18 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useScrollReveal } from "@/hooks/useAnimations";
 
-// ——— CHANGE THE WEDDING DATE HERE ———
-const WEDDING_DATE = new Date("2026-11-06T19:00:00+05:00"); // 6 Nov 2026, 7 PM PKT
+// ——— WEDDING DATES FOR SUBDOMAINS ———
+const EVENT_DATES = {
+  all: new Date("2026-11-06T20:00:00+05:00"),    // Mehndi: 6 Nov 2026, 8 PM PKT
+  hamna: new Date("2026-11-09T20:00:00+05:00"),  // Barat: 9 Nov 2026, 8 PM PKT
+  waleed: new Date("2026-11-11T20:00:00+05:00"), // Valima: 11 Nov 2026, 8 PM PKT
+};
+
+const EVENT_DATE_LABELS = {
+  all: "6 November 2026",
+  hamna: "9 November 2026",
+  waleed: "11 November 2026",
+};
 
 interface TimeLeft {
   days: number;
@@ -14,9 +24,9 @@ interface TimeLeft {
   seconds: number;
 }
 
-function getTimeLeft(): TimeLeft {
+function getTimeLeft(targetDate: Date): TimeLeft {
   const now = new Date().getTime();
-  const distance = WEDDING_DATE.getTime() - now;
+  const distance = targetDate.getTime() - now;
 
   if (distance <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
@@ -44,8 +54,13 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
   );
 }
 
-export default function CountdownSection() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
+interface CountdownSectionProps {
+  domainType?: "all" | "hamna" | "waleed";
+}
+
+export default function CountdownSection({ domainType = "all" }: CountdownSectionProps) {
+  const targetDate = EVENT_DATES[domainType];
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft(targetDate));
   const [mounted, setMounted] = useState(false);
   const [isVisited, setIsVisited] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -55,8 +70,11 @@ export default function CountdownSection() {
 
   useEffect(() => {
     setMounted(true);
+    // Update immediately when targetDate changes
+    setTimeLeft(getTimeLeft(targetDate));
+
     const interval = setInterval(() => {
-      setTimeLeft(getTimeLeft());
+      setTimeLeft(getTimeLeft(targetDate));
     }, 1000);
 
     const el = sectionRef.current;
@@ -78,7 +96,7 @@ export default function CountdownSection() {
         observer.disconnect();
       }
     };
-  }, []);
+  }, [targetDate]);
 
   // Prevent hydration mismatch — render zeros on server, real values on client
   const display = mounted ? timeLeft : { days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -175,7 +193,7 @@ export default function CountdownSection() {
 
         {/* Tiny date reminder */}
         <p className="font-josefin text-[8px] tracking-[3px] uppercase text-warm-gray/60 mt-3">
-          6 November 2026
+          {EVENT_DATE_LABELS[domainType]}
         </p>
       </div>
     </section>
