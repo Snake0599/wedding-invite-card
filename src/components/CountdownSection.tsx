@@ -195,6 +195,16 @@ export default function CountdownSection({ domainType = "all" }: CountdownSectio
         <p className="font-josefin text-[8px] tracking-[3px] uppercase text-warm-gray/60 mt-3">
           {EVENT_DATE_LABELS[domainType]}
         </p>
+
+        {/* Credit */}
+        <a
+          href="https://dotpunksolutions.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-josefin text-[8px] tracking-[2px] uppercase text-warm-gray/30 mt-8 hover:text-warm-gray/50 transition-colors duration-300"
+        >
+          Crafted by dotpunksolutions.com
+        </a>
       </div>
     </section>
   );
